@@ -4,7 +4,7 @@ import java.io.InputStreamReader;
 
 public class RadixSortArchivo {
 
-    // Imprimir arreglo
+
     public static void mostrar(int[] arr) {
         for (int n : arr) {
             System.out.print(n + " ");
@@ -13,12 +13,11 @@ public class RadixSortArchivo {
     }
 
     
-    // COUNTING SORT
+    
     public static void countingSort(int[] arr, int pos) {
         int n = arr.length;
         int[] salida = new int[n];
-        int[] conteo = new int[10];  // Dígitos 0–9
-
+        int[] conteo = new int[10]; 
        
         for (int i = 0; i < n; i++) {
             int digito = (arr[i] / pos) % 10;
@@ -42,7 +41,7 @@ public class RadixSortArchivo {
         }
     }
 
-    // RADIX SORT
+    
   
     public static void radixSort(int[] arr) {
         int max = arr[0];
@@ -70,17 +69,20 @@ public class RadixSortArchivo {
         System.out.print("Nombre del archivo a leer: ");
         String nombre = br.readLine();
 
-        // Leer archivo
+       
         int[] datos = archivo.fileToIntArray(nombre);
 
         System.out.println("Contenido del arreglo:");
         mostrar(datos);
 
-        // Ordenar
+       
         System.out.println();
         radixSort(datos);
 
-        System.out.println("\nDatos ordenados:");
+        System.out.println("Datos ordenados:");
         mostrar(datos);
+
+        
+        archivo.writeIntArrayToOutputFile("salida.txt", datos);
     }
 }
